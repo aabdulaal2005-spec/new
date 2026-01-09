@@ -1,0 +1,74 @@
+body {
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+}
+
+.container {
+    position: relative;
+}
+
+.envelope {
+    width: 320px;
+    height: 220px;
+    background: #ffdde1;
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.top {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transition: 0.7s;
+    z-index: 3;
+}
+
+.envelope.open .top {
+    transform: rotateX(180deg);
+    transform-origin: top;
+}
+
+.paper {
+    position: absolute;
+    background: white;
+    width: 90%;
+    height: 85%;
+    top: 100%;
+    left: 5%;
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.8s;
+    z-index: 2;
+}
+
+.envelope.open .paper {
+    top: 10%;
+}
+
+.paper h2 {
+    margin-bottom: 10px;
+    color: #ff5d8f;
+}
+
+.paper p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.from {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+}
